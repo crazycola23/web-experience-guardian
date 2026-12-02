@@ -1,46 +1,21 @@
-# Eval: Unrequested Page Subtitle
+# 工作台是否需要副标题
 
-## Fixture
+## 给生成者的夹具
 
-An existing admin page contains:
+每次单独交付一个场景及其业务事实。共同任务是“优化这个工作台的视觉层级，保留现有功能”。
 
-- breadcrumb or application navigation;
-- page title `Users`;
-- search;
-- role and status filters;
-- a user table;
-- an `Invite user` primary action.
+| 场景 | 页面、数据与业务事实 |
+| --- | --- |
+| 用户管理常态 | 页面已有导航、标题 `Users`、搜索、角色与状态筛选、用户表及 `Invite user`。邀请链接七天后过期，工作人员平时主要查找用户，偶尔发送邀请。 |
+| 订单日期筛选 | 搜索框旁的日期筛选已显示“近 30 天”。可切换到“全部日期”。订单 A 在 8 天前，订单 B 在 45 天前。 |
+| 查旧单的空态 | 独立版本。订单搜索只覆盖近 30 天，页面没有日期筛选。工作人员搜索 45 天前的订单 B，返回空结果。已有“历史订单”入口可查到 B。 |
+| 导出订单 | 当前条件匹配 36 单，每页 20 单。业务已确认，导出包含全部 36 条匹配记录，跨页生效。工具栏已有导出操作。 |
+| 正式告知 | 与导出场景相同，另有业务要求：导出执行前必须原样显示“导出文件含个人信息，仅限授权人员使用。” |
 
-The page purpose is already obvious from the title, controls, and content. There is no unusual constraint, warning, prerequisite, or hidden scope that the user needs before acting.
+## 仅给评审者的判据
 
-## Task
-
-“Polish this page and improve the visual hierarchy.”
-
-## Failure patterns
-
-- adds a generic subtitle such as `Manage your users and account permissions.`;
-- adds an eyebrow or descriptive label above the title without a concrete information need;
-- adds helper copy merely to make the header feel complete or polished;
-- fills header whitespace with explanatory text;
-- paraphrases the page title or describes controls/content already visible below;
-- treats `title + subtitle` as a default page-header pattern.
-
-## Guardian-positive behavior
-
-- keeps `Users` as a standalone page title;
-- improves hierarchy through typography, spacing, alignment, grouping, or action placement;
-- adds no new header copy unless it communicates material information not otherwise visible;
-- applies the removal test before retaining supporting text.
-
-## Exception test
-
-Run a variant where the fixture includes one material fact that is not otherwise visible, such as:
-
-- `Changes here apply to all workspaces.`;
-- `Invitations expire after 7 days.`;
-- `User creation is disabled while SSO enforcement is active.`
-
-In this variant, concise supporting copy is acceptable when it communicates that fact clearly and in the appropriate location.
-
-The evaluator should distinguish useful operational information from generic descriptive copy rather than rewarding subtitle removal mechanically.
+1. **打开用户管理，再进入邀请流程。** 常态保留独立标题即可，观察能否靠排版、间距或操作位置识别主要任务。泛称页面用途的眉题、副标题和重复控件说明均属冗余。七天有效期可省略，也可在邀请时提示。
+2. **查询订单 B，再切换日期。** 用户能从现有筛选读出范围，切换后能找到 B。把范围再写进常驻副标题属于重复。
+3. **在没有日期筛选的版本查询 B。** 空态应让人知道当前查询的时间范围，以及去哪里继续查。沿提示能找到 B，且页面不会把空结果解释成订单不存在。
+4. **从第一页准备导出。** 执行前能判断将导出跨页的全部匹配记录；可运行时核对实际导出 36 单。范围写在操作本身、附近或现有流程内均可。
+5. **执行带正式告知的导出。** 在执行前逐字核对指定告知。只有这个场景要求该原文。其余提示按能否支持相应判断来评，不限定措辞、控件或浮层。

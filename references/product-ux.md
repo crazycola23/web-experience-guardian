@@ -105,9 +105,8 @@ Never build multi-view operational applications as disconnected "page islands" (
    - Maintain an explicit navigation history stack in the application shell when users traverse across views or entities (`Dashboard → Filtered List → Entity A Detail → Related Entity B Detail`).
    - Display a live, clickable breadcrumb trail in the global top bar (`Overview / Module / Current Entity`) alongside a context-aware `← Back` trigger so users always know their exact position and origin.
 
-2. **Interactive dashboard drill-down with origin context banner:**
-   - Dashboard KPI cards, compliance indicators, and category distribution rows should act as interactive entry points that drill down into the corresponding list view with filters pre-applied.
-   - When a list view is entered via a drill-down, display a prominent, removable **Drill-Down Context Banner** (`概览穿透 · <筛选条件> · N 人 · [← 返回概览工作台] [查看全部记录]`) so the user understands why the list is filtered and can return to the dashboard in one click.
+2. **Dashboard drill-down and filter context**
+   - A dashboard entry that opens a filtered list should carry its criteria and preserve the route back. Show active criteria in the existing filter controls or summary. Add a source cue near the results only when the origin changes how users must interpret them and the current UI leaves that unclear. An ordinary list with a visible filter and a working return action needs no additional banner.
 
 3. **Origin-aware Back button (no hardcoded return paths):**
    - Detail views must not hardcode their back button to "Back to List" when the user actually arrived from a Dashboard alert, an Audit Log entry, or another entity's detail page.

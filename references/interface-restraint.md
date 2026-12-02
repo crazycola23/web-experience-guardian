@@ -89,48 +89,17 @@ Use available horizontal space intentionally on desktop while preserving readabl
 
 ## Page-header restraint
 
-**The default page-header pattern is title only. Supporting copy is an exception, not a standard ingredient.**
+高频工作台的页头文案默认只有页面名称。用字号、留白、对齐和操作位置建立层级。服务官网可保留帮助访客选择服务的介绍；用户指定的原文和正式告知按要求的位置、时机呈现。
 
-Do not add a subtitle, description, eyebrow, helper sentence, or explanatory sentence beneath or around a page title merely because page headers commonly contain one. Do not treat empty space below a title as a problem that needs words.
+取舍时问：**谁在当前状态下要做哪个判断？读到这句话会改变什么？** 真实但低频的背景可以省略。只在某个动作或异常状态才有用的事实，放在那个动作或状态；已有控件准确表达时，一处就够。若范围或后果会改变当前选择，在用户行动前让它可见。
 
-Add supporting copy only when the user explicitly requested it or when it provides material information that is not already communicated by navigation, controls, content, visible state, or the title itself.
+以订单列表为例，按实际业务选择：
 
-Strong reasons include:
+- 时间筛选已经显示「近 30 天」时，页头只写「订单」。
+- 店员日常处理近期订单，页面没有时间筛选时，常态也可以只写「订单」。若搜索确实限于近 30 天，查无结果时可以说明查询范围；只有产品确有相应入口时才指引用户去查历史订单。
+- 若导出确实只包含近 30 天，而用户可能理解为全量，在已有导出动作上写清范围，例如「导出近 30 天订单」。若按筛选导出，则跟随实际条件。
 
-- an important constraint, consequence, or prerequisite;
-- unusual scope or context that is not otherwise visible;
-- actionable status, warning, recovery, or eligibility information;
-- necessary guidance for a genuinely unfamiliar or ambiguous workflow;
-- a distinction that changes how the user should interpret the page or choose the next action.
-
-Weak reasons include:
-
-- restating what the page does;
-- paraphrasing the page title;
-- describing controls or content already visible below;
-- generic product or marketing language;
-- making the header feel complete or polished;
-- filling visual space;
-- creating hierarchy that typography, spacing, alignment, grouping, or control placement could create without more words.
-
-Examples of avoidable subtitle patterns:
-
-- `Users` followed by `Manage your users and account permissions.`
-- `Content Production` followed by `Configure content generation tasks and manage output.`
-- `Settings` followed by `Customize your preferences and application behavior.`
-- `Projects` followed by `Create, organize, and manage your projects.`
-
-Examples that may justify supporting copy because they change understanding or action:
-
-- `Changes here apply to all workspaces.`
-- `Invitations expire after 7 days.`
-- `User creation is disabled while SSO enforcement is active.`
-
-Use the removal test: if deleting the supporting text leaves the next action, page scope, important constraints, and relevant system state equally clear, omit it.
-
-When uncertain, omit the subtitle.
-
-Apply the same test to section headings, card descriptions, dialog subtitles, drawer descriptions, and helper text. Repetition across hierarchy levels is still repetition.
+同样检查眉题、分区标题、卡片说明、弹窗和抽屉文案。能帮助定位不同队列的「待归还」「已归还」可以保留；在「器材借还」上方再加「工作空间」通常只增加一行阅读。控件的可访问名称、必要的字段标签和操作前的警示仍应清楚。评审时说明具体重复了哪条信息，或隐藏信息会影响哪次判断；纯粹的疏密偏好按建议处理。
 
 ## Scroll architecture & sticky boundary standard
 
