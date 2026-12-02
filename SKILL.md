@@ -5,6 +5,8 @@ description: 浏览器 Web、桌面 Web 与移动 H5 的体验守卫。开发、
 
 # Web 体验守卫
 
+实现时按当前用户的任务选择信息和操作。评审时，布局偏好可作建议；认定缺陷须写清受影响的用户、触发条件与后果。涉及工作列表，先查[滚动与筛选](references/interface-restraint.md#scroll-architecture--sticky-boundary-standard)；新增或改写用户可见文字，查 [W-A2](references/web-invariants.md)。
+
 先按[目标路由](references/guardian-routing.md)确定本次改动服务的应用包和构建目标。此入口处理浏览器及 uni-app H5；同一次变更涉及多个运行时，按目标分别评估。
 
 ## 各阶段如何使用

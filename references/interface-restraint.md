@@ -77,25 +77,9 @@ Color in operational interfaces must have stable meaning and clear visual priori
    - Keep general warnings (expiring soon, pending attachment, under review) on one consistent amber/ochre hue and saturation family across the entire product rather than mixing random yellows and oranges.
    - Pair status colors with non-color cues (`×` for critical/error, `!` for warning, explicit text labels) to support accessibility and rapid scanning.
 
-## Compensatory structural & surface hierarchy (Preventing flat white-on-white pages)
+## Hierarchy in operational views
 
-When you strip away decorative colors and practice "Normal is Silent", **you MUST compensate with structural surface depth and typographic contrast**. Otherwise, the page collapses into a flat, monotonous sheet of identical text where the eye has no natural entry point or scanning rhythm ("视觉层级缺失").
-
-The colors and layers below illustrate a light operational dashboard. In a dark or high-contrast theme, evaluate the affected reading order using the product's own surface and text tokens. Keep an existing hierarchy when the task and content remain distinguishable.
-
-1. **Three-layer surface luminance hierarchy (`Canvas → Elevated Surface → Tinted Header/Control Band`):**
-   - **Layer 0 — Recessed Workspace Canvas** (e.g. `#F2F5F7` or `#F4F6F8`): Use a cool-neutral recessed background for the scrolling workspace canvas so primary content blocks do not float in undifferentiated white space.
-   - **Layer 1 — Elevated Primary Surface** (`#FFFFFF` with `1px solid` border and subtle ambient shadow `0 1px 3px rgba(15, 23, 42, 0.04)`): Use pure white for primary operational tables, KPI summary strips, and inspection cards so they lift clearly off the canvas.
-   - **Layer 2 — Tinted Header / Control Band** (e.g. `#EDF2F4` or `#F8FAFB` with stronger bottom border): Use a distinct tinted band for sticky table headers (`<thead>`), filter toolbars, and card section headers so data boundaries are unmistakable at a glance.
-
-2. **Three-tier typographic & structural content hierarchy:**
-   - **Tier 1 — Focal Anchor (视觉锚点):**
-     - On dashboards/overviews: provide a compact top summary strip (e.g. 4 actionable KPI cards with `24px–28px` bold tabular numerals and interactive drill-down affordance) that anchors the eye immediately before detailed lists.
-     - In tables and rosters: render the primary entity identifier (e.g. Person Name, Subject Title) in `13.5px–14px` bold (`font-weight: 600–700`) high-contrast ink (`#142029`).
-   - **Tier 2 — Structural Taxonomy (结构化分类胶囊):**
-     - Even when status is normal ("Normal is Silent"), key categorical dimensions (Role, Disability Level, Service Mode, Department) should not all be bare uniform text. Wrap primary classification attributes in quiet, neutral structural chips (`.struct-tag`: `#F1F5F8` background, `#D5E0E6` border, `#2C424E` text) while keeping chromatic pills strictly for anomalies and warnings.
-   - **Tier 3 — Recessed Metadata (退后辅助元数据):**
-     - Render archive codes, serial numbers, timestamps, and unit suffixes in smaller (`12px`), muted (`#6E808C`) monospace/tabular type (`font-variant-numeric: tabular-nums`) so they never compete with Tier 1 names or Tier 2 classifications.
+Choose the first readable element from the task. A roster may need the next appointment; an exception queue may need the failed item and recovery action. Use the product’s existing spacing, type or dividers before introducing another card. A tinted header, category chip or summary strip earns its place when it helps users distinguish or compare information. Compare layouts against the task and supported viewport; a surface count or color choice alone is a preference.
 
 ## Operational space
 
@@ -150,18 +134,11 @@ Apply the same test to section headings, card descriptions, dialog subtitles, dr
 
 ## Scroll architecture & sticky boundary standard
 
-Treat scroll containers and sticky boundaries as an application-wide contract rather than ad-hoc per-component choices:
+For a desktop workspace with a long primary table, keep the filter toolbar and applied criteria available while scrolling. Keep the column headings at the top of the result area and pagination reachable at the bottom of the viewport. Size the scroll body to the remaining space; the last row must stay reachable. Open a filter near the window edge and check that both the options and Apply action fit.
 
-1. **Unified scroll container expectation:**
-   - Do not mix whole-page scrolling on some workspace views with arbitrary inner-container scrolling on others.
-   - In an application shell with a fixed sidebar and top bar, each workspace view should follow a consistent two-zone structure: a fixed context top bar (`flex-shrink: 0`) and a single vertically scrollable body (`flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden`).
-2. **Fixed context boundary retention:**
-   - Global navigation, page title/actions, filter toolbars, active filter tags, and detail-view back/action headers must stay pinned outside the scroll container so users never lose context while scrolling long records.
-3. **Clear sticky table header criteria:**
-   - Apply `position: sticky; top: 0; z-index: 10` to the `<thead>` of full-width primary roster/log tables that live directly inside the main scroll body.
-   - Do not add sticky headers or independent `max-height` scroll wrappers to short embedded sub-tables inside cards or detail sheets.
-4. **Zero nested vertical scrollbars:**
-   - Never nest a scrollable panel or table inside another vertical scroll container. Let cards and sub-tables inside a scrollable workspace body expand naturally to their content height.
+Prefer one vertical scroll owner for the results. Use a discreet, discoverable scrollbar that respects platform interaction. A wide comparison table may need horizontal scrolling; a short embedded table can expand naturally. Add a finding when the arrangement causes clipping, hides an action or traps scrolling.
+
+For narrow H5 or zoomed layouts, retain a filter entry and a concise active summary when the whole toolbar would crowd out results. Let the user edit conditions in a panel that fits the viewport. Use a distinct scroll region for an open dialog if its content needs one.
 
 ## Dashboard restraint
 

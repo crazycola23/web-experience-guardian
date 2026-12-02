@@ -61,9 +61,7 @@ Inspect column priority, width, density, row actions, bulk actions, sort, filter
 
 ### 5. Viewport-filling pagination defaults & total-count clarity
 
-- **Do not default primary data tables to tiny page sizes (`5` or `8` rows/page):** When a full-screen or desktop table only renders 8 rows and leaves the bottom half of the table viewport empty white space, users frequently misinterpret the partially filled viewport as the entire dataset ("thinking there are only 8 records in total").
-- **Default to a viewport-filling page size (`20` rows/page for standard 40–44px single-line rows):** Ensure the default page size fills a standard desktop viewport within the single scroll body while keeping `thead` sticky at the top and the pagination bar pinned at the bottom.
-- **Always pair pagination with an explicit total & range readout (`共 N 条 · 第 a–b 条`) and a page-size selector (`10 / 20 / 50 条/页`):** Make total dataset size unmistakable at a glance without repeating the same total count in multiple adjacent headers or toolbars.
+For a long desktop table, choose a page size that fits typical row heights and the available work area. Keep pagination reachable while rows scroll, and preserve column context. Show a total or range when the data source supports it. Cursor-based loading can offer Next or Load more without inventing a total. Short lists and narrow H5 views may need a different layout.
 
 ## Interaction-container defaults
 

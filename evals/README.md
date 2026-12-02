@@ -24,3 +24,6 @@ Do not score based on visual taste alone.
 Maximum: 18 points per scenario.
 
 Record not only the score but also concrete regressions introduced or prevented.
+
+
+For paired prompts, working controls and desktop/H5 exceptions, see [task and copy scenarios](task-and-copy.md).

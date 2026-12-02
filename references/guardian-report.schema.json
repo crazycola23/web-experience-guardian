@@ -61,7 +61,7 @@
       "enum": ["W-A1", "W-A2", "W-A3", "W-B1", "W-B2", "W-B3", "W-C1", "W-C2", "W-C3", "W-D1", "W-D2", "W-D3"]
     },
     "miniRule": {
-      "enum": ["M-A1", "M-A2", "M-A3", "M-A4", "M-B1", "M-B2", "M-B3", "M-C1", "M-C2", "M-C3", "M-C4", "M-D1", "M-D2", "M-D3"]
+      "enum": ["M-A1", "M-A2", "M-A3", "M-A4", "M-A5", "M-B1", "M-B2", "M-B3", "M-C1", "M-C2", "M-C3", "M-C4", "M-D1", "M-D2", "M-D3"]
     },
     "finding": {
       "type": "object",
