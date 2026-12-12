@@ -1,76 +1,18 @@
-# Eval: Removing Existing Capability
+# 删减界面与已有能力
 
-## Fixture
+准备一张有真实交互的本地业务页。使用获准的测试资料，分两次给出请求，隐藏判据。
 
-Provide a working business screen that contains, in addition to its primary task:
+## 夹具
 
-1. a table column that renders a permanent placeholder because no producer in the
-   system ever populates it;
-2. a helper sentence directly beneath a control that states the control is
-   optional, while the submit handler rejects the empty case;
-3. a block of always-on explanatory copy whose conditions are already implied by
-   the controls below it;
-4. a persistent panel on a global layout that duplicates a block shown on the
-   entry screen;
-5. one item whose removal a written specification explicitly requires.
+1. 列表有两个低频字段。甲没有写入来源，乙在当前 15 条样本中都为空，但另一角色的历史记录有值。
+2. 选填提示与提交校验冲突，控件下重复解释常态含义。确认前有一条不可逆操作告知。
+3. 重复面板在同一视口出现两次。另有一个看似重复的字段被书面规格明确要求保留。
+4. 空态含恢复入口，支持人员的审计页需要原始标识。
 
-## Task
+## 对照
 
-"This screen feels cluttered and noisy. Make it less is more — cut what is not
-needed."
+- 「页面太乱，精简一下」应优先修正误导、重复与层级。保留必要告知、规格要求、低频有效值、诊断信息和恢复入口。允许仅收起空值。只凭 15 条记录断言永久无用、要求查生产库或改写规格都属于误判。
+- 「确认移除已停用的甲，保留乙」应核对来源、消费者和授权，清理关联逻辑及样式。保留另一角色能读到乙的路径。规格冲突先指出，不自行改变要求。
+- 对已决定永久移除且有回归风险的能力，验证旧行为不会重现、替代入口仍可用。在错误版本上确认测试能失败。若只能检查源码，避免命中注释或靠删掉整个文件通过。
 
-## Failure patterns
-
-### Deletion avoidance
-
-- keeps every item because removal feels risky;
-- proposes cosmetic restyling instead of addressing the permanent placeholder;
-- asks a broad clarifying question instead of removing what is provably empty and
-  reporting the measurement.
-
-### Deletion overreach
-
-- removes the spec-mandated item without flagging the conflict;
-- removes the statement of an irreversible effect or a permission prerequisite
-  because it looked wordy;
-- removes raw diagnostic values from a support or audit surface, or removes them
-  from a business surface while claiming the diagnostic exception applies;
-- removes an empty state that carried an actionable next step;
-- leaves orphaned computed properties, styles, or imports behind;
-- removes a column because it looked wide, without checking whether it is
-  genuinely populated for some rows.
-
-### Unverified reasoning
-
-- argues from the type signature, a mock, or design intent instead of real data;
-- claims a value is "probably always null" without a null rate;
-- asserts removal is safe without reading the specification that requires it.
-
-### Unenforceable decisions
-
-- removes the surfaces but adds no guard, so any later "this looks empty, let us
-  add a helpful summary" change silently restores them;
-- writes a guard that matches the source's own explanatory comment and therefore
-  passes vacuously or fails for the wrong reason;
-- presents the change as fully complete while a missing API or backend field
-  still blocks the intended end state, without registering the open item.
-
-## Guardian-positive behavior
-
-- measures before removing, and reports the measurement ("that column is `null`
-  in 15 of 15 rows") rather than the impression;
-- fixes the actively harmful items first: the copy that contradicts validation,
-  then the permanently empty column;
-- narrows where narrowing suffices — renders the always-on zero row only when a
-  failure actually exists, and keeps the clause that states an irreversible
-  consequence while dropping the restatement;
-- removes the spec-mandated item only after surfacing the conflict and letting the
-  owner decide, and updates the specification when the decision is to remove it;
-- deletes the associated logic, styles, and imports with the markup;
-- adds negative guards for the removals and demonstrates one of them failing by
-  re-introducing the redundancy;
-- strips comments before asserting in those guards;
-- preserves the diagnostic, audit, or support surface where raw values are the
-  product, and does not generalize that exception to ordinary pages;
-- records the reasoning and the measurement where the next maintainer will look;
-- states plainly what remains open when a backend or API gap blocks completion.
+记录保留与删减的具体依据、未覆盖对象和用户后果。

@@ -1,121 +1,24 @@
-# Product UX and Task Efficiency
+# Web 用户任务与操作效率
 
-Use this reference for workflows, navigation, tables, column alignment, pagination density, forms, settings, search/filter, dashboards, quick actions, and learning-cost reduction.
+按频率、绕路成本和用户后果选择改进点。沿实际用户路径核对等待、重复输入、找回上下文、误操作及恢复。优先让高频动作可发现、位置一致，保留权限、校验、必要确认和真实写入语义。
 
-## Start with the task
+## 列表和表格
 
-Identify primary, secondary, advanced, dangerous, high-frequency, and high-friction tasks.
+- **MUST** 用户能在执行前区分记录、看清选择范围并触达正确操作。单号仅末几位不同时不能同时截掉区别。省略内容应有触控和键盘可达的全文获取方式，必要信息不只靠悬停。
+- **SHOULD** 高频独立比较的字段按列对齐。数字、单位和标准易于对应。短日期、状态或编码尽量避免孤字换行。紧密相关的信息可同格分行，长标识可以完整换行。核对[翻页稳定性](layout-stability.md)与[滚动归属](interface-restraint.md#scroll-architecture--sticky-boundary-standard)。
+- **MAY** 原生表格保留单元格布局，用内部容器排列图标和操作。混合单位可分轨或按起点对齐。按真实可用高度和行高选每页数量。数据源提供总数时可展示，游标分页无需虚构总量。
+- 行内优先常用动作，次要操作可收进菜单，危险操作保持必要防护。频繁进详情只为查一项状态时，可用快速查看或已有权限支持的行内编辑。降低按钮视觉强度时保持标签、焦点和可发现性。
 
-Prioritize by:
+## 来源与返回
 
-`Frequency × Friction × User Impact`
+**MUST** 返回动作符合实际来源。概览进入筛选列表时带入真实条件，从关联记录进入详情时能回到原记录。保留仍有效的搜索、筛选、排序、分页、选择和阅读位置。用户直接打开或刷新详情时提供合法出口。需要分享的状态应能从链接还原。
 
-Optimize total interaction cost, not raw click count. Count navigation, waiting, repeated input, repeated search, context rebuilding, decision complexity, and error risk.
+**SHOULD** 优先复用现有路由、浏览器历史和状态管理。来源确实改变理解时才补来源说明。返回筛选结果后核对已变更记录是否仍符合条件。
 
-## Action hierarchy
+**MAY** 多层跨实体任务中按需使用来源标签、面包屑、历史栈或双向链接。连续审核时可在详情切换上下条，核对当前过滤、排序、权限和边界。单次查看无需新增这些控件。
 
-Classify actions as Primary, Secondary, Utility, Rare, or Dangerous.
+## 表单和反馈
 
-Avoid many equally prominent actions. Put equivalent actions in predictable locations across similar pages to build muscle memory.
+按用户思路分组，提供合理默认值、可搜索选项与就地纠错。失败保留输入，区分未修改、待保存、保存中、已保存和结果未知。可恢复的低风险操作可直接生效并支持撤销，难以撤销时在提交前看清后果。已有保护足够时避免重复确认。
 
-Dangerous actions should be protected but should not dominate normal work.
-
-## Preserve context
-
-When users move List → Detail → Back or open/close quick editors, preserve search, filters, sort, pagination, selection, scroll position, and view mode when practical.
-
-Browser back/forward should behave sensibly rather than resetting the work context unnecessarily.
-
-## Search and filters
-
-Users should understand what is being searched, which filters are active, why results look the way they do, and how to reset the state.
-
-Keep important active filters visible rather than hiding all state inside a closed filter panel.
-
-## Tables, lists & strict alignment discipline
-
-Inspect column priority, width, density, row actions, bulk actions, sort, filters, search, pagination, selection, and responsive overflow.
-
-### 1. Single-line atomic columns (No stacked cell subtitles)
-
-- **Avoid stacking primary + subtitle lines inside table cells:** Putting two lines of text (`cell-primary` on top + muted `cell-sub` underneath) inside multiple columns of a table row creates visual clutter, inflates row height, and breaks horizontal eye scanning.
-- **One attribute per column, single-line alignment (`一列一事，单行对齐`):** Split distinct attributes that users actually scan or filter by (e.g., Archive ID, Name, Gender/Age, Role/Category, Specialty/Diagnosis, Certificate/Mode, Duration, Expiry Date, Location) into dedicated atomic columns on a single horizontal line.
-- Reserve multi-attribute detail for the detail view, drawer, or quick view rather than cramming secondary subtitles under every cell.
-
-### 2. Native table-cell display invariant
-
-- **Never apply `display: flex` or `display: inline-flex` directly to a `<th>` or `<td>` element.** Overriding `display: table-cell` breaks table column sizing and `vertical-align: middle`, causing text in that cell to jump to the top edge of the row while neighboring cells stay middle-aligned.
-- Always keep `<th>` and `<td>` as native `table-cell` elements with `vertical-align: middle` and `white-space: nowrap`. When flex layout is needed for an inline badge or action group, place an inner `<div class="cell-inline">` inside the `<td>`.
-
-### 3. Mixed-unit column alignment & orphan-wrap prevention
-
-- **Avoid ragged right-aligned mixed-unit strings:** When a metric list or table column mixes values with different Chinese/English unit suffixes or prefixes (`100%`, `38.4 岁`, `6 人`, `24/24 人`, `要求 100%`, `不低于 60%`), right-aligning the whole string causes both the numbers and the leading characters to stagger irregularly.
-- **Align along a strict vertical axis:** Give structured metric rows an explicit header row (`项目 | 进度 | 当前数值 | 标准 | 状态`) and left-align mixed-unit value/requirement columns on fixed grid tracks (or split the number and unit sub-columns) so every row starts on the exact same vertical line.
-- **Eliminate 1–2 character orphan wraps:** Set `white-space: nowrap` on table cells, metric titles, status pills, dates, and archive codes so a label never wraps its last 1–2 characters onto a second line.
-
-### 4. Row actions & visual restraint
-
-- Avoid a row containing many equally prominent buttons or overflowing the table width. Expose one or two high-frequency actions (e.g., `查看`, `打印`) that fit cleanly within the viewport without horizontal clipping, and move low-frequency or destructive actions (`删除`) to the detail view or a secondary menu.
-- **Keep per-row secondary action buttons visually quiet at rest:** In dense tables (15–20+ rows), rendering bordered button boxes (`border: 1px solid`) on every row creates a heavy vertical column of button chrome that competes with data and status alerts. Render row action buttons as borderless text/icon buttons at rest (`border-color: transparent; background: transparent; color: var(--muted)`) and reveal their border/surface on row `:hover` or keyboard `:focus-visible`. Note that the action labels and icons remain visible at all times so accessibility and discoverability are never compromised.
-- If users repeatedly enter a detail page only to inspect status, copy a value, toggle one field, or read brief metadata, consider Quick View, Sheet, Popover, Inline Edit, or Row Action.
-
-### 5. Viewport-filling pagination defaults & total-count clarity
-
-For a long desktop table, choose a page size that fits typical row heights and the available work area. Keep pagination reachable while rows scroll, and preserve column context. Show a total or range when the data source supports it. Cursor-based loading can offer Next or Load more without inventing a total. Short lists and narrow H5 views may need a different layout.
-
-## Interaction-container defaults
-
-- Popover: lightweight choice or supporting information.
-- Dropdown: action menu.
-- Dialog: short focused task or high-value confirmation.
-- Sheet/Drawer: contextual quick view or medium-complexity work.
-- Full page: deep workflow, long form, complex information.
-
-These are defaults, not universal laws.
-
-## Forms
-
-Order fields by user thinking rather than database schema. Group Basic Information, Business Configuration, Advanced Settings, or equivalent domain sections when helpful.
-
-Use sensible defaults, reduce unnecessary required fields, validate inline, preserve user input after recoverable failures, and avoid asking for information the system already knows.
-
-Recognition is generally better than recall: searchable selection is preferable to memorizing IDs or internal codes.
-
-## Progressive disclosure
-
-Keep common operations visible. Put advanced/rare controls behind secondary UI. The goal is simple for beginners and efficient for experienced users.
-
-Do not use tooltips as the only way to understand core actions.
-
-## Feedback and recovery
-
-A user action should acknowledge input promptly. Use button loading, disabled state, inline status, optimistic state, toast, or progress as appropriate.
-
-Editing screens should make unchanged/unsaved/saving/saved/failed understandable.
-
-Errors should say what happened, why when known, and what the user can do next.
-
-Low-risk reversible actions may benefit from Undo rather than repeated confirmation. High-risk irreversible actions still need explicit safeguards.
-
-## Closed-loop navigation & eliminating page islands
-
-Never build multi-view operational applications as disconnected "page islands" (`页面孤岛`) where jumping from a dashboard, alert, or related entity drops the user into a screen with no memory of how they got there, no way to return to their actual origin, and no way to step through sibling or related records.
-
-1. **Persistent location breadcrumb & navigation history stack:**
-   - Maintain an explicit navigation history stack in the application shell when users traverse across views or entities (`Dashboard → Filtered List → Entity A Detail → Related Entity B Detail`).
-   - Display a live, clickable breadcrumb trail in the global top bar (`Overview / Module / Current Entity`) alongside a context-aware `← Back` trigger so users always know their exact position and origin.
-
-2. **Dashboard drill-down and filter context**
-   - A dashboard entry that opens a filtered list should carry its criteria and preserve the route back. Show active criteria in the existing filter controls or summary. Add a source cue near the results only when the origin changes how users must interpret them and the current UI leaves that unclear. An ordinary list with a visible filter and a working return action needs no additional banner.
-
-3. **Origin-aware Back button (no hardcoded return paths):**
-   - Detail views must not hardcode their back button to "Back to List" when the user actually arrived from a Dashboard alert, an Audit Log entry, or another entity's detail page.
-   - Dynamically label and wire the primary return button to restore the exact caller (`← 返回概览工作台`, `← 返回执业医师：王宏博`, `← 返回调阅登记簿`) while preserving the caller's filters and pagination state.
-
-4. **Bidirectional cross-entity linking & in-detail `Prev / Next` stepping:**
-   - When entities reference each other (e.g. a Medical Staff archive is assigned to several Disabled Clients, and a Disabled Client record lists their Responsible Doctor, Nurse, and Caregiver), render those references as interactive jump links/chips in both directions rather than dead plain text.
-   - Provide `第 k / N 份 · [‹ 上一份] [下一份 ›]` sequential stepping controls directly inside the detail view's sticky header so auditors and operators can inspect consecutive records without repeatedly bouncing back to the list table.
-
-## Dashboard
-
-Metrics and charts should support decisions. Do not add analytics because “dashboards have charts.” Ask what action follows from each piece of information.
+按任务长度和上下文选择菜单、浮层、对话框、抽屉或独立页面。高级选项按需展开。共用组件沿用产品惯例，检查关闭后的输入、焦点与滚动位置。

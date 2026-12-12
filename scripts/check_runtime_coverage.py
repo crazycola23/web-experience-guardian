@@ -2,8 +2,11 @@
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
+
+import rule_checklist as checklist
 
 
 def coverage_errors(report, required_ids):
@@ -13,6 +16,9 @@ def coverage_errors(report, required_ids):
         raise ValueError("missing report scope or verdict")
 
     errors = []
+    if report.get("target") != checklist.TARGET:
+        errors.append("expected target " + checklist.TARGET)
+    rules = set(checklist.catalog_rules())
     if report["scope"] != "RUNTIME":
         errors.append("expected RUNTIME scope")
     if report["verdict"] != "PASS":
@@ -23,6 +29,11 @@ def coverage_errors(report, required_ids):
         if not isinstance(entry, dict) or not isinstance(entry.get("probeId"), str):
             raise ValueError("invalid probeId at evidence[{}]".format(index))
         probe_id = entry["probeId"]
+        rule = probe_id.partition(".")[0]
+        if re.fullmatch(r"[WM]-[A-Z]\d+", rule) and rule not in rules:
+            errors.append("unknown rule for this platform: " + rule)
+        if entry.get("required") is True and entry.get("status") == "NOT_RUN":
+            errors.append(probe_id + ": required check not run")
         if entry.get("status") == "FAIL":
             errors.append(probe_id + ": FAIL")
         if entry.get("kind") == "RUNTIME" and probe_id in runtime:

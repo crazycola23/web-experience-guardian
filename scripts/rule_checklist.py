@@ -23,10 +23,15 @@ STATUS = {
 KIND = {"STATIC": "静态", "RUNTIME": "实测"}
 
 
-def render(report, only=None):
+def catalog_rules():
     rules = re.findall(r"^\|\s*(W-[A-Z]\d+)\s*\|", CATALOG.read_text(encoding="utf-8"), re.M)
     if not rules or len(set(rules)) != len(rules):
         raise ValueError("平台规则表为空或编号重复")
+    return rules
+
+
+def render(report, only=None):
+    rules = catalog_rules()
     selected = set(rules if only is None else only)
     unknown = selected.difference(rules)
     if unknown:
@@ -63,6 +68,8 @@ def main():
     try:
         report = json.loads(args.report.read_text(encoding="utf-8-sig"))
         print(render(report, args.only))
+        if not args.only:
+            print("仅核对规则行。全量审查或全量验收请用 check_coverage.py 核对独立盘点。", file=sys.stderr)
     except (OSError, ValueError) as error:
         parser.exit(1, f"{error}\n")
 

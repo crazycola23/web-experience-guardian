@@ -1,90 +1,18 @@
-# Layout Stability
+# 布局稳定
 
-Use this reference for loading shifts, route transitions, resizing, sidebar movement, theme switching, chart/media shifts, pagination/filter column jitter, non-fullscreen window clipping, or unexplained UI shaking.
+**MUST** 关键标识在操作前能核对，当前操作及最后一条内容可达。**SHOULD** 在同一视口和上下文中维持阅读锚点、主操作和同类列的位置。切换断点或内容确需重排时，优先保全可读性和操作。
 
-## Preserve geometry
+## 检查变化发生的时刻
 
-The application shell should remain stable where the architecture permits:
+- 首次加载可预留标题、图片、图表与结果区域，骨架按真实几何安排。比较加载到成功、空态、错误、重试，已有数据刷新与子页返回。只在身份、权限和筛选仍有效时保留旧内容。
+- 检查路由、主题、侧栏或加载状态是否通过 key 或条件渲染重建整个界面。主题切换注意字体、边框与尺寸，侧栏避免多处相互竞争的宽度计算。
+- 窗口缩放时查 CSS 和 JS 断点、ResizeObserver 反馈循环与滚动条占位。过渡只作用于有意变化的属性，避免意外动画宽高或用动效掩盖位移。
+- 翻页、筛选时用含不同长度标识、状态徽标和操作数量的数据比较列位置。窄窗口检查最右操作、底部分页和长文本是否被外壳裁掉。
 
-`App → Sidebar / Header / Main → Router Content`
+## 可选实现
 
-Normal route changes should not rebuild global shell geometry without reason.
+**MAY** 对需要列宽稳定的原生表格用 `table-layout: fixed` 和 `colgroup`，也可用已有表格组件的列宽策略。为实际操作组合留空间，允许长标识换行或局部滚动。截断前核对[可读性与操作](product-ux.md)。
 
-## Loading
+Grid 或 Flex 内容撑开外壳时，可在实际限制收缩的层级使用 `minmax(0, 1fr)`、`min-width: 0` 或 `min-height: 0`。滚动条导致位移时可考虑 `scrollbar-gutter: stable`。断点由实际内容与项目支持范围决定。
 
-Loading is the final interface before data arrives.
-
-Prefer stable page identity, toolbars, card grids, table containers, chart areas, and action regions. Skeletons should approximate final geometry rather than replace a large page with a tiny spinner.
-
-Distinguish:
-
-- **Initial loading:** skeletons may be appropriate.
-- **Refreshing:** preserve existing content when safe; show a subtle refresh state while new data arrives.
-
-Also inspect Loading → Empty, Loading → Error, Error → Retry, and Loaded → Refreshing.
-
-## Avoid presentation-driven remounts
-
-Audit keys and conditions such as `key=loading`, `key=theme`, `key=isMobile`, or route keys that recreate large trees unnecessarily.
-
-Update content inside stable component trees when possible.
-
-## Scrollbar geometry
-
-Different page heights can shift the whole viewport when the browser scrollbar appears/disappears. When appropriate consider `scrollbar-gutter: stable` or an equivalent project-compatible strategy.
-
-## Layout transitions
-
-Audit `transition-all` and `transition: all`. Width, height, margin, padding, top, left, and grid geometry should not animate accidentally.
-
-Use targeted transitions for color, background, border, shadow, opacity, or deliberate transforms.
-
-Motion must not hide structural instability.
-
-## Sidebar
-
-Use one coherent sizing model for expanded/collapsed states. Avoid independent simultaneous calculations across sidebar width, main margin, main width, padding, and transforms unless the architecture requires them.
-
-## Theme geometry
-
-Theme changes should normally change color/surface/ring/shadow/chart/status appearance, not width, height, spacing, font metrics, border width, sidebar width, or layout.
-
-## Media and charts
-
-Reserve expected geometry with width/height/aspect-ratio/stable containers. Images and charts should not arrive and push surrounding content around.
-
-## Responsive stability
-
-Resize should reflow, not oscillate. Investigate competing CSS/JS breakpoints and ResizeObserver feedback loops before adding debounce.
-
-## Table column stability across pagination & filtering
-
-With default `table-layout: auto`, browsers recalculate column widths from the currently rendered `<tbody>` rows. When a user switches pages or filter tabs—and one page happens to contain extra inline badges (`缺件`, `! 21天后到期`) or variable action button counts (`登记归还 + 查看档案` vs `查看档案`)—every column shifts horizontally across pages.
-
-- **Lock column geometry with `table-layout: fixed` and explicit `<colgroup>` proportions:**
-  - Set `table-layout: fixed; width: 100%;` on data tables.
-  - Define an explicit `<colgroup>` covering every column (either well-calibrated percentages totaling `100%` or fixed pixel widths paired with fluid description columns), ensuring the action column is sized for the maximum button combination.
-  - Apply `white-space: nowrap; overflow: hidden; text-overflow: ellipsis;` on `th, td` (with `overflow: visible` on the action column) so variable cell content never alters column X-coordinates across Page 1, Page 2, or filter states.
-
-## Non-fullscreen & restored window shell contraction
-
-In CSS Grid or Flexbox app shells (`overflow: hidden` on the outer shell), `1fr` tracks default to `minmax(auto, 1fr)`. When the window is not maximized (e.g., `1120×720` or `1024px–1280px`), wide inner tables or split panels prevent the `1fr` track from shrinking below `min-content`, pushing the right edge and bottom-right corner (such as the rightmost `操作` column or bottom-right pagination controls) outside the viewport where `overflow: hidden` clips them.
-
-- **Enforce `minmax(0, 1fr)` and `min-width: 0; min-height: 0` across the shell hierarchy:**
-  - Define shell grids as `grid-template-columns: <sidebar> minmax(0, 1fr); grid-template-rows: <topbar> minmax(0, 1fr);`.
-  - Apply `min-width: 0; min-height: 0; width: 100%;` to the main workspace container, page wrapper, sticky header/footer bars, and internal scroll body so they always contract to the actual window bounds.
-  - Add responsive breakpoints (`@media (max-width: 1240px)`) for multi-column dashboard splits so side rails stack cleanly instead of overflowing horizontally.
-
-## Verification targets
-
-For an explicitly requested browser test, choose the observations relevant to the change:
-
-- compare loading and loaded screenshots;
-- inspect route changes for lateral shift;
-- compare table column X-coordinates across Page 1, Page 2, and Page 3 (`0px` shift);
-- test non-fullscreen window sizes (e.g. `1120×720`) to verify bottom-right pagination and rightmost action buttons remain 100% visible;
-- drag viewport through breakpoints;
-- toggle sidebar/theme repeatedly;
-- verify no page-level horizontal overflow;
-- check console for resize/observer errors;
-- inspect reduced-motion behavior if animation changed.
+按[浏览器探针](browser-probe-protocol.md)实测时固定数据、窗口和滚动位置，比较同一锚点坐标。保留观察到的差值与对任务的影响。只有项目要求时才把零像素位移作为验收门槛。
