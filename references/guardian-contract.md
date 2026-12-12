@@ -27,7 +27,7 @@
 3. 有已证实但仍可完成任务的体验损失，`NEEDS_POLISH (P1)`。
 4. 其余在本次范围内 `PASS`。表格齐全不能代替证据。
 
-只需核对指定实测操作时，使用本端的[实测放行脚本](../scripts/check_runtime_coverage.py)。按工单独立列出每个必测 ID，先校验 v1，每项只留一条必查实测记录。报告目标或规则前缀与平台不符时不放行。退出码 0 表示全部通过，1 未放行，2 输入错误。示例为另一次实测请求。
+只需核对指定实测操作时，使用本端的[实测放行脚本](../scripts/check_runtime_coverage.py)。按本次验收要求独立列出每个必测 ID，先校验 v1，每项只留一条必查实测记录。报告目标或规则前缀与平台不符时不放行。退出码 0 表示全部通过，1 未放行，2 输入错误。示例为另一次实测请求。
 
 ```sh
 python scripts/check_runtime_coverage.py report.json --require W-D3.mouse-close --require W-D3.keyboard-restore
